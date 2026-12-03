@@ -1,0 +1,69 @@
+{
+  "name": "langchain-oathbreaker",
+  "version": "0.1.0",
+  "description": "LangChain.js chat model for Oathbreaker AI: abliterated GLM, DeepSeek and Kimi models through a prepaid, OpenAI-compatible API.",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:live": "tsx --test tests/*.live.ts",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "keywords": [
+    "langchain",
+    "langchainjs",
+    "langgraph",
+    "oathbreaker",
+    "llm",
+    "chat-model",
+    "abliterated",
+    "openai-compatible",
+    "glm",
+    "deepseek",
+    "kimi"
+  ],
+  "homepage": "https://oathbreaker.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oathbreaker-AI/langchain-oathbreaker-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Oathbreaker-AI/langchain-oathbreaker-js/issues"
+  },
+  "license": "MIT",
+  "author": "Oathbreaker (Formacha LLC) <support@oathbreaker.ai>",
+  "dependencies": {
+    "@langchain/openai": "^1.8.5"
+  },
+  "peerDependencies": {
+    "@langchain/core": "^1.5.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.5.1",
+    "@types/node": "^22.19.0",
+    "langchain": "^1.6.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.6"
+  }
+}

@@ -1,0 +1,65 @@
+name: Release
+
+# Publishes to npm when a GitHub release is published. The release's tag
+# (for example v0.1.0) must match the version in package.json.
+#
+# The package is published with a provenance statement, which shows on npm
+# that it was built by this workflow from this repository.
+#
+# One-time setup: npm sets up a trusted publisher only on a package that
+# already exists. For the first release, create a granular access token on
+# npmjs.com (profile picture → Access Tokens → Generate New Token). Under
+# "Packages and scopes" choose "Read and write (publish and stage)" and "All
+# Packages", because this package does not exist yet to be selected. Tick
+# "Bypass two-factor authentication", which a token needs to publish from a
+# workflow, and choose a short expiry. Add the token to this repository as the
+# secret NPM_TOKEN, and delete the secret and the token after the release.
+#
+# Before the second release, add a trusted publisher in the package's settings
+# on npmjs.com: organization Oathbreaker-AI, repository
+# langchain-oathbreaker-js, workflow filename release.yml, no environment, and
+# `npm publish` allowed. npm drops a new trusted publisher that has not
+# published within 2 days, so add it shortly before releasing.
+#
+# For a later version, first run `npm version <new version> --no-git-tag-version`,
+# set the same version in src/version.ts, add the changes to CHANGELOG.md,
+# commit and push.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build and publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Needed for the provenance statement, and for trusted publishing.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version."
+            exit 1
+          fi
+
+      - name: Publish
+        # `prepublishOnly` runs the type check, the tests and the build first.
+        # The tests talk to a stand-in on this machine and nothing else.
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm publish --provenance --access public
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
