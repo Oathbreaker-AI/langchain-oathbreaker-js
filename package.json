@@ -1,6 +1,6 @@
 {
   "name": "langchain-oathbreaker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LangChain.js chat model for Oathbreaker AI: abliterated GLM, DeepSeek and Kimi models through a prepaid, OpenAI-compatible API.",
   "type": "module",
   "types": "./dist/index.d.ts",
