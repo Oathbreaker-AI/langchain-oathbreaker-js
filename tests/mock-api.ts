@@ -39,7 +39,7 @@ export const MODELS: Record<string, [number, number]> = {
   "oathbreaker-deepseek-v4.1-flash": [65_536, 32_768],
   "oathbreaker-deepseek-v4.1-flash-fast": [65_536, 32_768],
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
-  "oathbreaker-qwen4-35b-a3b": [65_536, 24_576],
+  "oathbreaker-qwen4-35b-a3b": [32_768, 24_576],
 };
 
 /** model id -> the name the model list shows */
