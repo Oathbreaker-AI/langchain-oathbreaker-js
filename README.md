@@ -44,6 +44,7 @@ Needs Node.js 22 or newer. The package is an ES module; `require("langchain-oath
 | `oathbreaker-deepseek-v4.1-flash` | 65,536 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | 65,536 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
+| `oathbreaker-qwen4-35b-a3b` | 65,536 tokens | 24,576 |
 
 These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class passes these limits to LangChain as the model's profile. A model added after this release works too; LangChain then assumes nothing about its limits.
 
