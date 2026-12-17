@@ -61,6 +61,11 @@ test("defaults", () => {
   const qwen4 = new ChatOathbreaker({ model: "oathbreaker-qwen4-35b-a3b", apiKey: "k" });
   assert.equal(qwen4.profile.maxInputTokens, 65_536);
   assert.equal(qwen4.profile.maxOutputTokens, 24_576);
+  for (const deepseek of ["oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"]) {
+    const profile = new ChatOathbreaker({ model: deepseek, apiKey: "k" }).profile;
+    assert.equal(profile.maxInputTokens, 262_144);
+    assert.equal(profile.maxOutputTokens, 32_768);
+  }
 });
 
 test("a missing key or model is an error, even with an OpenAI key set", () => {

@@ -36,8 +36,9 @@ export const REASONING = "Working out the answer.";
 export const MODELS: Record<string, [number, number]> = {
   "oathbreaker-glm-5.3": [131_072, 32_768],
   "oathbreaker-glm-5.3-flash": [131_072, 32_768],
-  "oathbreaker-deepseek-v4.1-flash": [65_536, 32_768],
+  "oathbreaker-deepseek-v4.1-flash": [262_144, 32_768],
   "oathbreaker-deepseek-v4.1-flash-fast": [65_536, 32_768],
+  "oathbreaker-deepseek-v4.1-flash-1214": [262_144, 32_768],
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
   "oathbreaker-qwen4-35b-a3b": [65_536, 24_576],
 };
@@ -46,8 +47,9 @@ export const MODELS: Record<string, [number, number]> = {
 export const NAMES: Record<string, string> = {
   "oathbreaker-glm-5.3": "Oathbreaker — GLM-5.3 Abliterated",
   "oathbreaker-glm-5.3-flash": "Oathbreaker Flash — GLM-5.3 Flash Abliterated",
-  "oathbreaker-deepseek-v4.1-flash": "Oathbreaker DeepSeek — V4.1 Flash 1017 Abliterated",
+  "oathbreaker-deepseek-v4.1-flash": "Oathbreaker DeepSeek — V4.1 Flash Abliterated",
   "oathbreaker-deepseek-v4.1-flash-fast": "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated",
+  "oathbreaker-deepseek-v4.1-flash-1214": "Oathbreaker DeepSeek — V4.1 Flash 1214 Abliterated",
   "oathbreaker-kimi-k3.1-pro": "Oathbreaker Kimi — K3.1 Pro Abliterated",
   "oathbreaker-qwen4-35b-a3b": "Oathbreaker Qwen4 — 35B-A3B Abliterated",
 };
