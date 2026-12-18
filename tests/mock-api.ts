@@ -34,13 +34,13 @@ export const REASONING = "Working out the answer.";
 
 /** model id -> [context length in tokens, maximum output tokens] */
 export const MODELS: Record<string, [number, number]> = {
-  "oathbreaker-glm-5.3": [131_072, 32_768],
-  "oathbreaker-glm-5.3-flash": [131_072, 32_768],
-  "oathbreaker-deepseek-v4.1-flash": [262_144, 32_768],
-  "oathbreaker-deepseek-v4.1-flash-fast": [65_536, 32_768],
-  "oathbreaker-deepseek-v4.1-flash-1214": [262_144, 32_768],
+  "oathbreaker-glm-5.3": [1_048_576, 32_768],
+  "oathbreaker-glm-5.3-flash": [1_048_576, 32_768],
+  "oathbreaker-deepseek-v4.1-flash": [524_288, 32_768],
+  "oathbreaker-deepseek-v4.1-flash-fast": [524_288, 32_768],
+  "oathbreaker-deepseek-v4.1-flash-1214": [524_288, 32_768],
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
-  "oathbreaker-qwen4-35b-a3b": [65_536, 24_576],
+  "oathbreaker-qwen4-35b-a3b": [524_288, 24_576],
 };
 
 /** model id -> the name the model list shows */
