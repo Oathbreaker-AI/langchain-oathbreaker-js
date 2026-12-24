@@ -58,6 +58,9 @@ test("defaults", () => {
   assert.equal(model.profile.toolCalling, true);
   assert.equal(model.profile.imageInputs, false);
   assert.deepEqual(new ChatOathbreaker({ model: "a-model-added-later", apiKey: "k" }).profile, {});
+  const glm54 = new ChatOathbreaker({ model: "oathbreaker-glm-5.4", apiKey: "k" });
+  assert.equal(glm54.profile.maxInputTokens, 1_048_576);
+  assert.equal(glm54.profile.maxOutputTokens, 32_768);
   const qwen4 = new ChatOathbreaker({ model: "oathbreaker-qwen4-35b-a3b", apiKey: "k" });
   assert.equal(qwen4.profile.maxInputTokens, 524_288);
   assert.equal(qwen4.profile.maxOutputTokens, 24_576);

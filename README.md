@@ -40,6 +40,7 @@ Needs Node.js 22 or newer. The package is an ES module; `require("langchain-oath
 | Model | Context window | Max output |
 |---|---|---|
 | `oathbreaker-glm-5.3` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-glm-5.4` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash` | 524,288 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
@@ -163,7 +164,7 @@ Errors are the OpenAI SDK's, with `status`, `code` and the API's own message and
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. For retrieval, take the embedding model from another provider.
-- **Images, audio and files.** The models read and write text.
+- **Images, audio and files.** This class sends and receives text. `oathbreaker-glm-5.4` also reads images when you call the API directly.
 - **The Responses API through this class.** Oathbreaker has a Responses endpoint for Codex; this class always uses Chat Completions.
 
 ## Tests

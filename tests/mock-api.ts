@@ -35,6 +35,7 @@ export const REASONING = "Working out the answer.";
 /** model id -> [context length in tokens, maximum output tokens] */
 export const MODELS: Record<string, [number, number]> = {
   "oathbreaker-glm-5.3": [1_048_576, 32_768],
+  "oathbreaker-glm-5.4": [1_048_576, 32_768],
   "oathbreaker-glm-5.3-flash": [1_048_576, 32_768],
   "oathbreaker-deepseek-v4.1-flash": [524_288, 32_768],
   "oathbreaker-deepseek-v4.1-flash-fast": [524_288, 32_768],
@@ -46,6 +47,7 @@ export const MODELS: Record<string, [number, number]> = {
 /** model id -> the name the model list shows */
 export const NAMES: Record<string, string> = {
   "oathbreaker-glm-5.3": "Oathbreaker — GLM-5.3 Abliterated",
+  "oathbreaker-glm-5.4": "Oathbreaker — GLM-5.4 Abliterated",
   "oathbreaker-glm-5.3-flash": "Oathbreaker Flash — GLM-5.3 Flash Abliterated",
   "oathbreaker-deepseek-v4.1-flash": "Oathbreaker DeepSeek — V4.1 Flash Abliterated",
   "oathbreaker-deepseek-v4.1-flash-fast": "Oathbreaker DeepSeek Fast — V4.1 Flash 1017 Abliterated",

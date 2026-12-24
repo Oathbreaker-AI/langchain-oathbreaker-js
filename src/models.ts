@@ -12,6 +12,7 @@ export const API_BASE = "https://oathbreaker.ai/v1";
 /** model id -> [context length in tokens, maximum output tokens] */
 export const MODELS: Record<string, readonly [number, number]> = {
   "oathbreaker-glm-5.3": [1_048_576, 32_768],
+  "oathbreaker-glm-5.4": [1_048_576, 32_768],
   "oathbreaker-glm-5.3-flash": [1_048_576, 32_768],
   "oathbreaker-deepseek-v4.1-flash": [524_288, 32_768],
   "oathbreaker-deepseek-v4.1-flash-fast": [524_288, 32_768],

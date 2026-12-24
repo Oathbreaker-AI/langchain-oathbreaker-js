@@ -64,7 +64,7 @@ export class UnsupportedByOathbreaker extends Error {
 const isObject = (value: unknown): value is Json =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Join a message's text parts into one string. The models read text only. */
+/** Join a message's text parts into one string. This class sends text only. */
 function textOf(content: unknown, role: string): string | null {
   if (content == null || typeof content === "string") return content ?? null;
   if (!Array.isArray(content)) return String(content);
@@ -78,7 +78,7 @@ function textOf(content: unknown, role: string): string | null {
     } else {
       const kind = isObject(part) ? part.type : typeof part;
       throw new UnsupportedByOathbreaker(
-        `Oathbreaker models read text only, and this ${role} message has a "${kind}" part. ` +
+        `This class sends text only, and this ${role} message has a "${kind}" part. ` +
           "Take images, audio and files out of the message.",
       );
     }
