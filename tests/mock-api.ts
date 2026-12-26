@@ -37,9 +37,9 @@ export const MODELS: Record<string, [number, number]> = {
   "oathbreaker-glm-5.3": [1_048_576, 32_768],
   "oathbreaker-glm-5.4": [1_048_576, 32_768],
   "oathbreaker-glm-5.3-flash": [1_048_576, 32_768],
-  "oathbreaker-deepseek-v4.1-flash": [524_288, 32_768],
-  "oathbreaker-deepseek-v4.1-flash-fast": [524_288, 32_768],
-  "oathbreaker-deepseek-v4.1-flash-1214": [524_288, 32_768],
+  "oathbreaker-deepseek-v4.1-flash": [1_048_576, 32_768],
+  "oathbreaker-deepseek-v4.1-flash-fast": [1_048_576, 32_768],
+  "oathbreaker-deepseek-v4.1-flash-1214": [1_048_576, 32_768],
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
   "oathbreaker-qwen4-35b-a3b": [524_288, 24_576],
 };

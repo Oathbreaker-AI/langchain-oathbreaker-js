@@ -42,9 +42,9 @@ Needs Node.js 22 or newer. The package is an ES module; `require("langchain-oath
 | `oathbreaker-glm-5.3` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.4` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-glm-5.3-flash` | 1,048,576 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-1214` | 524,288 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | 1,048,576 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-1214` | 1,048,576 tokens | 32,768 |
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
 
@@ -58,7 +58,7 @@ for await (const chunk of await model.stream("Explain abliteration in two senten
 }
 ```
 
-The last chunk carries `usage_metadata` for the whole request. The API runs at most 10 generations at once per account and starts at most 60 a minute, so give `batch` a limit: `model.batch(prompts, { maxConcurrency: 5 })`.
+The last chunk carries `usage_metadata` for the whole request. The API runs at most 15 generations at once per account and starts at most 60 a minute, so give `batch` a limit: `model.batch(prompts, { maxConcurrency: 5 })`.
 
 ## Tool calling
 
@@ -164,7 +164,7 @@ Errors are the OpenAI SDK's, with `status`, `code` and the API's own message and
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. For retrieval, take the embedding model from another provider.
-- **Images, audio and files.** This class sends and receives text. `oathbreaker-glm-5.4` also reads images when you call the API directly.
+- **Images, audio and files.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` also reads images when you call the API directly.
 - **The Responses API through this class.** Oathbreaker has a Responses endpoint for Codex; this class always uses Chat Completions.
 
 ## Tests

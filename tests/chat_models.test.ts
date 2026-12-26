@@ -66,7 +66,7 @@ test("defaults", () => {
   assert.equal(qwen4.profile.maxOutputTokens, 24_576);
   for (const deepseek of ["oathbreaker-deepseek-v4.1-flash", "oathbreaker-deepseek-v4.1-flash-1214"]) {
     const profile = new ChatOathbreaker({ model: deepseek, apiKey: "k" }).profile;
-    assert.equal(profile.maxInputTokens, 524_288);
+    assert.equal(profile.maxInputTokens, 1_048_576);
     assert.equal(profile.maxOutputTokens, 32_768);
   }
 });
