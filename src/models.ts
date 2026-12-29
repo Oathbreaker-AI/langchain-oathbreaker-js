@@ -19,6 +19,7 @@ export const MODELS: Record<string, readonly [number, number]> = {
   "oathbreaker-deepseek-v4.1-flash-1214": [1_048_576, 32_768],
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
   "oathbreaker-qwen4-35b-a3b": [524_288, 24_576],
+  "oathbreaker-hy4.1-flash": [356_882, 32_768],
 };
 
 /**
