@@ -43,6 +43,7 @@ export const MODELS: Record<string, [number, number]> = {
   "oathbreaker-kimi-k3.1-pro": [524_288, 24_576],
   "oathbreaker-qwen4-35b-a3b": [524_288, 24_576],
   "oathbreaker-hy4.1-flash": [356_882, 32_768],
+  "oathbreaker-muse-glimmer-1.5": [131_072, 20_480],
 };
 
 /** model id -> the name the model list shows */
@@ -56,6 +57,7 @@ export const NAMES: Record<string, string> = {
   "oathbreaker-kimi-k3.1-pro": "Oathbreaker Kimi — K3.1 Pro Abliterated",
   "oathbreaker-qwen4-35b-a3b": "Oathbreaker Qwen4 — 35B-A3B Abliterated",
   "oathbreaker-hy4.1-flash": "Oathbreaker Hy — Hy4.1 Flash Abliterated",
+  "oathbreaker-muse-glimmer-1.5": "Oathbreaker Muse — Muse Glimmer 1.5 Abliterated",
 };
 
 export const REQUEST_FIELDS = new Set([

@@ -64,6 +64,9 @@ test("defaults", () => {
   const hy41 = new ChatOathbreaker({ model: "oathbreaker-hy4.1-flash", apiKey: "k" });
   assert.equal(hy41.profile.maxInputTokens, 356_882);
   assert.equal(hy41.profile.maxOutputTokens, 32_768);
+  const glimmer = new ChatOathbreaker({ model: "oathbreaker-muse-glimmer-1.5", apiKey: "k" });
+  assert.equal(glimmer.profile.maxInputTokens, 131_072);
+  assert.equal(glimmer.profile.maxOutputTokens, 20_480);
   const qwen4 = new ChatOathbreaker({ model: "oathbreaker-qwen4-35b-a3b", apiKey: "k" });
   assert.equal(qwen4.profile.maxInputTokens, 524_288);
   assert.equal(qwen4.profile.maxOutputTokens, 24_576);

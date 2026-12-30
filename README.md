@@ -48,6 +48,7 @@ Needs Node.js 22 or newer. The package is an ES module; `require("langchain-oath
 | `oathbreaker-kimi-k3.1-pro` | 524,288 tokens | 24,576 |
 | `oathbreaker-qwen4-35b-a3b` | 524,288 tokens | 24,576 |
 | `oathbreaker-hy4.1-flash` | 356,882 tokens | 32,768 |
+| `oathbreaker-muse-glimmer-1.5` | 131,072 tokens | 20,480 |
 
 These are the values `GET https://oathbreaker.ai/v1/models` reports, which needs no key. Input and requested output share the window, and the output budget includes reasoning. The class passes these limits to LangChain as the model's profile. A model added after this release works too; LangChain then assumes nothing about its limits.
 
@@ -165,7 +166,7 @@ Errors are the OpenAI SDK's, with `status`, `code` and the API's own message and
 ## Not offered
 
 - **Embeddings.** Oathbreaker serves chat models only. For retrieval, take the embedding model from another provider.
-- **Images, audio and files.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` also reads images when you call the API directly.
+- **Images, audio and files.** This class sends and receives text. Every model except `oathbreaker-glm-5.3` and `oathbreaker-hy4.1-flash` also reads images when you call the API directly.
 - **The Responses API through this class.** Oathbreaker has a Responses endpoint for Codex; this class always uses Chat Completions.
 
 ## Tests
