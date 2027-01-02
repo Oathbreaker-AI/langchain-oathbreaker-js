@@ -15,7 +15,7 @@ const message = await model.invoke("Reply with exactly: Oathbreaker connected.")
 console.log(message.content);
 ```
 
-[Create an account](https://oathbreaker.ai/sign-up), add prepaid credit and create a key in your [dashboard](https://oathbreaker.ai/dashboard). Every request is billed per token at the rates on the [pricing page](https://oathbreaker.ai/pricing).
+[Create an account](https://oathbreaker.ai/sign-up), add prepaid credit and create a key in your [dashboard](https://oathbreaker.ai/dashboard). Every request is billed per token at the rates on the [pricing page](https://oathbreaker.ai/pricing). The [uncensored LLM API](https://oathbreaker.ai/uncensored-llm-api) page shows what whole jobs cost, from chat replies to a coding session.
 
 Needs Node.js 22 or newer. The package is an ES module; `require("langchain-oathbreaker")` works from Node.js 22.12.
 
